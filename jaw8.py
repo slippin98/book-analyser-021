@@ -31,8 +31,6 @@ ml_rain = [
 from collections import defaultdict
 from datetime import datetime
 
-##datetime: A built-in Python tool that understands dates so we can easily turn "2023-01-12" into "Jan 23".
-##defaultdict(int): A special dictionary that automatically starts any new month at 0 so we can add numbers to it without getting an error.
 
 
 def process_rain(ml_rain, dates):
@@ -71,23 +69,22 @@ print(result)
 import matplotlib.pyplot as plt
 
 def visualise_rain(months_rain):
-    # generates a bar chart with the months on the x axis, amount rain in y axis.
-      # Separate the list of tuples into two lists for X and Y axes
+
   months = [item[0] for item in months_rain]
   rain_totals = [item[1] for item in months_rain]
 
-  # Create the bar chart
+
   plt.figure(figsize=(10, 5))
   plt.bar(months, rain_totals, color="skyblue", edgecolor="navy")
 
-  # Add labels and title
+
   plt.xlabel("Month")
   plt.ylabel("Rainfall (ml)")
   plt.title("Monthly Rainfall Totals (2023)")
   plt.xticks(rotation=45)
   plt.tight_layout()
 
-  # Display the chart
+
   plt.show()
 
 visualise_rain(result)
